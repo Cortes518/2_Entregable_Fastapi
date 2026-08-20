@@ -1,0 +1,12 @@
+# Entornos virtuales
+backend/venv/
+venv/
+.venv/
+
+# Variables de entorno
+.env
+backend/.env
+
+# Cache de Python
+__pycache__/
+*.pyc
