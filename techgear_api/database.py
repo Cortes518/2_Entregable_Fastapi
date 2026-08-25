@@ -11,7 +11,8 @@ MONGODB_URL = os.getenv("MONGODB_URL", "mongodb://localhost:27017")
 client = AsyncIOMotorClient(MONGODB_URL)
 
 # Base de datos del proyecto
-database = client.ambiente502
+DB_NAME = os.getenv("MONGODB_DB_NAME", "ambiente502")
+database = client[DB_NAME]
 
 # Colecciones
 productos_collection = database.productos

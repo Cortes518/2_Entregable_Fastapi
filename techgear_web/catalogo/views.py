@@ -19,7 +19,7 @@ def ver_catalogo(request):
         else:
             error_api = f"Error al comunicarse con la API (Código HTTP {respuesta.status_code})."
     except requests.exceptions.RequestException as e:
-        error_api = "⚠️ No se pudo conectar con el servidor de la API de FastAPI. Asegúrate de tener el backend encendido (uvicorn main:app --reload)."
+        error_api = "⚠️ No se pudo conectar con el servidor de la API de TechGear. Asegúrate de tener la API encendida (uvicorn main:app --reload dentro de techgear_api/)."
 
     contexto = {
         'productos': productos,

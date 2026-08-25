@@ -1,12 +1,25 @@
 # Entornos virtuales
+techgear_api/venv/
+techgear_web/venv/
 backend/venv/
+frontend/venv/
 venv/
 .venv/
 
 # Variables de entorno
 .env
-backend/.env
+techgear_api/.env
+techgear_web/.env
+*.env
 
-# Cache de Python
+# Base de datos SQLite local
+*.sqlite3
+techgear_web/db.sqlite3
+
+# Cache y compilados de Python
 __pycache__/
-*.pyc
+*/__pycache__/
+*/*/__pycache__/
+*.py[cod]
+*$py.class
+

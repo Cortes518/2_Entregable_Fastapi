@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Catálogo de Productos - Django{% endblock %}
+{% block title %}Catálogo de Productos - TechGear{% endblock %}
 
 {% block content %}
 <div class="row mb-4 align-items-center">
@@ -8,7 +8,7 @@
         <h2 class="fw-bold text-dark mb-1">
             <i class="fa-solid fa-list-check text-primary me-2"></i>Catálogo de Productos
         </h2>
-        <p class="text-muted mb-0">Listado dinámico cargado desde la API REST de FastAPI y MongoDB.</p>
+        <p class="text-muted mb-0">Listado dinámico cargado desde la API REST de TechGear (FastAPI + MongoDB).</p>
     </div>
     <div class="col-md-4 text-md-end mt-3 mt-md-0">
         <span class="badge bg-secondary p-2 fs-6">
@@ -26,7 +26,7 @@
     <p class="mb-0">{{ error_api }}</p>
     <hr>
     <p class="mb-0 small text-muted">
-        <strong>Sugerencia:</strong> Ejecuta <code>uvicorn main:app --reload</code> dentro de la carpeta <code>backend/</code> para iniciar el servicio de FastAPI.
+        <strong>Sugerencia:</strong> Ejecuta <code>uvicorn main:app --reload</code> dentro de la carpeta <code>techgear_api/</code> para iniciar el servicio de FastAPI.
     </p>
 </div>
 {% endif %}

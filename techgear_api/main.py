@@ -8,8 +8,8 @@ from schemas.producto import ProductoCreate, ProductoUpdate, ProductoResponse
 from schemas.pedido import PedidoCreate, PedidoUpdate, PedidoResponse
 
 app = FastAPI(
-    title="API REST - Tienda Online (MongoDB + FastAPI)",
-    description="API para gestión de Productos (CRUD) y Registro de Pedidos.",
+    title="TechGear API - Tienda Online (MongoDB + FastAPI)",
+    description="API RESTful para la gestión de Productos (CRUD) y Registro de Pedidos de TechGear.",
     version="1.0.0"
 )
 
@@ -27,7 +27,7 @@ async def startup_db_client():
 @app.get("/", tags=["Inicio"])
 def inicio():
     return {
-        "mensaje": "¡Bienvenido a la API REST de Tienda Online!",
+        "mensaje": "¡Bienvenido a la API REST de TechGear!",
         "documentacion": "Visita /docs para probar los endpoints interactivos con Swagger UI."
     }
 
