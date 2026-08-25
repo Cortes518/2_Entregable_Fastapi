@@ -1,0 +1,208 @@
+# 🛒 TechGear - Sistema de Tienda Online
+
+Plataforma de comercio electrónico con arquitectura desacoplada basada en microservicios, compuesta por una **API REST asíncrona en FastAPI** conectada a **MongoDB** y una **interfaz web en Django** para la visualización y consumo de productos.
+
+---
+
+## 📁 Arquitectura de Carpetas
+
+El proyecto está claramente dividido en dos directorios principales e independientes:
+
+```text
+MongoDB/
+├── techgear_api/              # 🚀 Backend: API REST con FastAPI y MongoDB
+│   ├── schemas/               # Modelos y esquemas de validación (Pydantic)
+│   │   ├── __init__.py
+│   │   ├── pedido.py          # Esquemas para creación y respuesta de Pedidos
+│   │   └── producto.py        # Esquemas para CRUD de Productos
+│   ├── .env.example           # Plantilla de variables de entorno para la API
+│   ├── database.py            # Configuración y conexión asíncrona a MongoDB (Motor)
+│   ├── main.py                # Endpoints y lógica principal de la API
+│   └── requirements.txt       # Dependencias de Python para FastAPI
+│
+├── techgear_web/              # 🌐 Frontend: Aplicación Web con Django
+│   ├── catalogo/              # App de Django encargada de consumir la API y renderizar vistas
+│   │   ├── templates/         # Plantillas HTML con Bootstrap 5
+│   │   │   ├── base.html      # Layout base y navegación
+│   │   │   └── catalogo.html  # Vista del catálogo de productos
+│   │   ├── apps.py
+│   │   ├── urls.py            # Rutas internas de la app
+│   │   └── views.py           # Vistas que consumen los endpoints de techgear_api
+│   ├── config/                # Configuración global del proyecto Django (settings, urls, wsgi)
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   └── wsgi.py
+│   ├── .env.example           # Plantilla de variables de entorno para Django
+│   ├── manage.py              # CLI de administración de Django
+│   └── requirements.txt       # Dependencias de Python para Django
+│
+├── .gitignore                 # Exclusiones de Git (entornos virtuales, .env, cache)
+└── README.md                  # Documentación general del proyecto
+```
+
+---
+
+## ⚙️ Requisitos Previos
+
+Antes de ejecutar el proyecto, asegúrate de tener instalado:
+* **Python 3.10 o superior** ([Descargar Python](https://www.python.org/downloads/))
+* **MongoDB**:
+  * **Opción Local**: [MongoDB Community Server](https://www.mongodb.com/try/download/community) o [MongoDB Compass](https://www.mongodb.com/products/tools/compass) ejecutándose en `mongodb://localhost:27017`.
+  * **Opción en la Nube**: Cuenta y clúster activo en [MongoDB Atlas](https://www.mongodb.com/atlas).
+
+---
+
+## 🚀 1. Backend: Configuración y Ejecución (`techgear_api`)
+
+La API REST gestiona las operaciones CRUD de **Productos** y el registro/consulta de **Pedidos**.
+
+### Paso 1.1: Abrir la terminal y navegar a la carpeta
+```powershell
+cd techgear_api
+```
+
+### Paso 1.2: Crear y activar el entorno virtual
+* **En Windows (PowerShell):**
+  ```powershell
+  python -m venv venv
+  .\venv\Scripts\Activate.ps1
+  ```
+* **En macOS / Linux:**
+  ```bash
+  python3 -m venv venv
+  source venv/bin/activate
+  ```
+
+### Paso 1.3: Instalar las dependencias
+```powershell
+pip install -r requirements.txt
+```
+
+### Paso 1.4: Configurar variables de entorno
+Crea un archivo `.env` en la raíz de la carpeta `techgear_api/` basándote en `.env.example`:
+
+* **Para MongoDB Local:**
+  ```env
+  MONGODB_URL=mongodb://localhost:27017
+  MONGODB_DB_NAME=ambiente502
+  ```
+
+* **Para MongoDB Atlas:**
+  ```env
+  MONGODB_URL=mongodb+srv://<USUARIO>:<PASSWORD>@<CLUSTER>.mongodb.net/?retryWrites=true&w=majority
+  MONGODB_DB_NAME=ambiente502
+  ```
+  *(Reemplaza `<USUARIO>`, `<PASSWORD>` y `<CLUSTER>` por tus credenciales de Atlas).*
+
+### Paso 1.5: Iniciar el servidor de FastAPI
+```powershell
+uvicorn main:app --reload --port 8000
+```
+
+### 📍 Acceso y Documentación Interactiva
+* **API Raíz:** [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+* **Documentación Interactiva (Swagger UI):** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+* **Documentación Alternativa (ReDoc):** [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
+
+---
+
+## 🌐 2. Frontend: Configuración y Ejecución (`techgear_web`)
+
+La aplicación web en Django consume los servicios de `techgear_api` mediante peticiones HTTP asíncronas / REST y renderiza la interfaz gráfica.
+
+> **Nota:** Abre una **segunda ventana de terminal** para ejecutar el servidor frontend mientras el backend permanece encendido.
+
+### Paso 2.1: Navegar a la carpeta
+```powershell
+cd techgear_web
+```
+
+### Paso 2.2: Crear y activar el entorno virtual
+* **En Windows (PowerShell):**
+  ```powershell
+  python -m venv venv
+  .\venv\Scripts\Activate.ps1
+  ```
+* **En macOS / Linux:**
+  ```bash
+  python3 -m venv venv
+  source venv/bin/activate
+  ```
+
+### Paso 2.3: Instalar las dependencias
+```powershell
+pip install -r requirements.txt
+```
+
+### Paso 2.4: Configurar variables de entorno (Opcional)
+Puedes crear un archivo `.env` en `techgear_web/` para apuntar a la URL de la API:
+```env
+FASTAPI_BASE_URL=http://127.0.0.1:8000
+```
+*(Si no se crea el archivo `.env`, tomará `http://127.0.0.1:8000` por defecto).*
+
+### Paso 2.5: Aplicar migraciones iniciales de Django
+```powershell
+python manage.py migrate
+```
+
+### Paso 2.6: Iniciar el servidor de Django
+Ejecútalo en el puerto `8080` (o `8001`) para evitar conflictos con el puerto `8000` de FastAPI:
+```powershell
+python manage.py runserver 8080
+```
+
+### 📍 Acceso a la Interfaz Web
+* **Catálogo TechGear:** [http://127.0.0.1:8080/](http://127.0.0.1:8080/)
+
+---
+
+## 📋 Variables de Entorno
+
+| Módulo | Variable | Descripción | Valor por Defecto / Ejemplo |
+| :--- | :--- | :--- | :--- |
+| `techgear_api` | `MONGODB_URL` | URI de conexión al servidor o clúster de MongoDB | `mongodb://localhost:27017` |
+| `techgear_api` | `MONGODB_DB_NAME` | Nombre de la base de datos a utilizar | `ambiente502` |
+| `techgear_web` | `FASTAPI_BASE_URL` | URL base donde responde la API de FastAPI | `http://127.0.0.1:8000` |
+
+> ⚠️ **Importante sobre Seguridad:** Los archivos `.env` reales contienen información sensible y están excluidos del control de versiones mediante el archivo `.gitignore`. Nunca compartas tus contraseñas de MongoDB Atlas en repositorios públicos.
+
+---
+
+## 🔌 Resumen de Endpoints de la API (`techgear_api`)
+
+### 📦 Productos
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `POST` | `/productos/` | Crear un nuevo producto en MongoDB |
+| `GET` | `/productos/` | Listar todos los productos registrados |
+| `GET` | `/productos/{id}` | Consultar un producto por su `ObjectId` |
+| `PUT` | `/productos/{id}` | Actualizar datos de un producto existente |
+| `DELETE` | `/productos/{id}` | Eliminar un producto del catálogo |
+
+### 📑 Pedidos
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `POST` | `/pedidos/` | Registrar un pedido (calcula automáticamente el total) |
+| `GET` | `/pedidos/` | Listar todos los pedidos |
+| `GET` | `/pedidos/{id}` | Consultar el detalle de un pedido por su `id` |
+| `PUT` | `/pedidos/{id}` | Actualizar estado o datos de un pedido |
+| `DELETE` | `/pedidos/{id}` | Cancelar / Eliminar un pedido |
+
+---
+
+## 🧪 Flujo de Prueba Rápida
+
+1. Inicia `techgear_api` en el puerto `8000`.
+2. Inicia `techgear_web` en el puerto `8080`.
+3. Ingresa a `http://127.0.0.1:8000/docs` y crea un producto usando el endpoint `POST /productos/`:
+   ```json
+   {
+     "nombre": "Teclado Mecánico RGB",
+     "descripcion": "Teclado mecánico con switches red y retroiluminación RGB.",
+     "precio": 85.50,
+     "stock": 15,
+     "categoria": "Periféricos"
+   }
+   ```
+4. Abre `http://127.0.0.1:8080/` en tu navegador y verás cómo el producto aparece automáticamente en la interfaz del catálogo.
