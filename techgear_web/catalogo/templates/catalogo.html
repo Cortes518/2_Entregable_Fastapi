@@ -4,16 +4,19 @@
 
 {% block content %}
 <div class="row mb-4 align-items-center">
-    <div class="col-md-8">
+    <div class="col-md-7">
         <h2 class="fw-bold text-dark mb-1">
             <i class="fa-solid fa-list-check text-primary me-2"></i>Catálogo de Productos
         </h2>
         <p class="text-muted mb-0">Listado dinámico cargado desde la API REST de TechGear (FastAPI + MongoDB).</p>
     </div>
-    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+    <div class="col-md-5 text-md-end mt-3 mt-md-0 d-flex justify-content-md-end align-items-center gap-2">
         <span class="badge bg-secondary p-2 fs-6">
-            Total Disponibles: <strong>{{ total_productos }}</strong>
+            Total: <strong>{{ total_productos }}</strong>
         </span>
+        <a href="{% url 'crear_producto' %}" class="btn btn-success rounded-pill px-3 shadow-sm">
+            <i class="fa-solid fa-plus me-1"></i>Nuevo Producto
+        </a>
     </div>
 </div>
 
@@ -75,8 +78,19 @@
                     {% endif %}
                 </div>
             </div>
-            <div class="card-footer bg-light border-0 text-muted small py-2 px-3">
-                <i class="fa-solid fa-hashtag me-1"></i>ID: <code>{{ producto.id }}</code>
+            <div class="card-footer bg-light border-0 d-flex justify-content-between align-items-center py-2 px-3">
+                <span class="text-muted small"><i class="fa-solid fa-hashtag me-1"></i><code>{{ producto.id }}</code></span>
+                <div class="btn-group btn-group-sm">
+                    <a href="{% url 'editar_producto' producto.id %}" class="btn btn-outline-warning btn-sm" title="Editar Producto">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+                    <form method="POST" action="{% url 'eliminar_producto' producto.id %}" class="d-inline" onsubmit="return confirm('¿Estás seguro de eliminar este producto del catálogo?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Eliminar Producto">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -86,7 +100,12 @@
             <div class="card shadow-sm border-0 p-5">
                 <i class="fa-solid fa-box-open fa-4x text-muted mb-3"></i>
                 <h4 class="fw-bold text-secondary">No hay productos registrados en el catálogo</h4>
-                <p class="text-muted">Agrega productos a la base de datos de MongoDB a través de la interfaz de Swagger UI en FastAPI (<code>http://127.0.0.1:8000/docs</code>).</p>
+                <p class="text-muted">Empieza agregando tu primer producto con el botón de arriba.</p>
+                <div class="mt-2">
+                    <a href="{% url 'crear_producto' %}" class="btn btn-success rounded-pill px-4">
+                        <i class="fa-solid fa-plus me-1"></i>Crear Producto
+                    </a>
+                </div>
             </div>
         </div>
         {% endif %}

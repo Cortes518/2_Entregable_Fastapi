@@ -8,7 +8,7 @@
         <h2 class="fw-bold text-dark mb-1">
             <i class="fa-solid fa-receipt text-primary me-2"></i>Historial de Pedidos
         </h2>
-        <p class="text-muted mb-0">Consulta de pedidos registrados en MongoDB a través de la API de TechGear.</p>
+        <p class="text-muted mb-0">Consulta y gestión completa de los pedidos registrados en MongoDB.</p>
     </div>
     <div class="col-md-4 text-md-end mt-3 mt-md-0">
         <span class="badge bg-primary p-2 fs-6">
@@ -37,9 +37,19 @@
                         <span class="fw-bold text-dark fs-5"><i class="fa-solid fa-user me-1 text-primary"></i>{{ pedido.cliente }}</span>
                     </div>
                     <div>
-                        <span class="badge bg-warning text-dark text-uppercase px-3 py-2">
-                            <i class="fa-solid fa-clock me-1"></i>{{ pedido.estado }}
-                        </span>
+                        {% if pedido.estado == 'completado' %}
+                            <span class="badge bg-success text-white text-uppercase px-3 py-2">
+                                <i class="fa-solid fa-circle-check me-1"></i>Completado
+                            </span>
+                        {% elif pedido.estado == 'cancelado' %}
+                            <span class="badge bg-danger text-white text-uppercase px-3 py-2">
+                                <i class="fa-solid fa-circle-xmark me-1"></i>Cancelado
+                            </span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark text-uppercase px-3 py-2">
+                                <i class="fa-solid fa-clock me-1"></i>Pendiente
+                            </span>
+                        {% endif %}
                     </div>
                 </div>
 
@@ -56,12 +66,23 @@
                             {% endfor %}
                         </ul>
                     </div>
-                    <div class="col-md-5 text-md-end mt-3 mt-md-0">
+                    <div class="col-md-5 text-md-end mt-3 mt-md-0 d-flex flex-column align-items-md-end">
                         <span class="text-muted small d-block">Monto Total:</span>
                         <h3 class="fw-bold text-success mb-2">${{ pedido.total|floatformat:2 }}</h3>
-                        <a href="{% url 'confirmacion_pedido' pedido.id %}" class="btn btn-outline-primary btn-sm rounded-pill">
-                            <i class="fa-solid fa-eye me-1"></i>Ver Detalle
-                        </a>
+                        <div class="btn-group">
+                            <a href="{% url 'confirmacion_pedido' pedido.id %}" class="btn btn-outline-primary btn-sm rounded-pill px-3 me-1">
+                                <i class="fa-solid fa-eye me-1"></i>Detalle
+                            </a>
+                            <a href="{% url 'editar_pedido' pedido.id %}" class="btn btn-outline-warning btn-sm rounded-pill px-3 me-1">
+                                <i class="fa-solid fa-pen-to-square me-1"></i>Editar
+                            </a>
+                            <form method="POST" action="{% url 'eliminar_pedido' pedido.id %}" class="d-inline" onsubmit="return confirm('¿Estás seguro de cancelar y eliminar este pedido?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                                    <i class="fa-solid fa-trash-can me-1"></i>Eliminar
+                                </button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException, status
+from fastapi.middleware.cors import CORSMiddleware
 from bson import ObjectId
 from typing import List
 from datetime import datetime
@@ -12,6 +13,16 @@ app = FastAPI(
     description="API RESTful para la gestión de Productos (CRUD) y Registro de Pedidos de TechGear.",
     version="1.0.0"
 )
+
+# Habilitar CORS para permitir peticiones desde cualquier origen (Django, Render, etc.)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 # Helper para formatear documentos de MongoDB a formato JSON con "id" de tipo string
 def serializar_documento(doc: dict) -> dict:
