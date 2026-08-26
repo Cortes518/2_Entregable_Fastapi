@@ -172,25 +172,26 @@ python manage.py runserver 8080
 
 ---
 
-## 🔌 Resumen de Endpoints de la API (`techgear_api`)
+## 🔌 Resumen de Funcionalidades CRUD y Endpoints
 
-### 📦 Productos
-| Método | Endpoint | Descripción |
-| :--- | :--- | :--- |
-| `POST` | `/productos/` | Crear un nuevo producto en MongoDB |
-| `GET` | `/productos/` | Listar todos los productos registrados |
-| `GET` | `/productos/{id}` | Consultar un producto por su `ObjectId` |
-| `PUT` | `/productos/{id}` | Actualizar datos de un producto existente |
-| `DELETE` | `/productos/{id}` | Eliminar un producto del catálogo |
+### 📦 CRUD de Productos (Disponible en Web y API)
+| Operación | Método HTTP | Endpoint API (`techgear_api`) | Ruta Web (`techgear_web`) | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| **Crear** | `POST` | `/productos/` | `/productos/nuevo/` | Registrar un nuevo producto |
+| **Listar** | `GET` | `/productos/` | `/` | Visualizar el catálogo completo |
+| **Obtener** | `GET` | `/productos/{id}` | `/checkout/{id}/` | Consultar detalle de un producto |
+| **Editar** | `PUT` | `/productos/{id}` | `/productos/{id}/editar/` | Actualizar nombre, precio, stock o categoría |
+| **Eliminar** | `DELETE` | `/productos/{id}` | `/productos/{id}/eliminar/` | Borrar un producto de MongoDB |
 
-### 📑 Pedidos
-| Método | Endpoint | Descripción |
-| :--- | :--- | :--- |
-| `POST` | `/pedidos/` | Registrar un pedido (calcula automáticamente el total) |
-| `GET` | `/pedidos/` | Listar todos los pedidos |
-| `GET` | `/pedidos/{id}` | Consultar el detalle de un pedido por su `id` |
-| `PUT` | `/pedidos/{id}` | Actualizar estado o datos de un pedido |
-| `DELETE` | `/pedidos/{id}` | Cancelar / Eliminar un pedido |
+### 📑 CRUD de Pedidos (Disponible en Web y API)
+| Operación | Método HTTP | Endpoint API (`techgear_api`) | Ruta Web (`techgear_web`) | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| **Crear** | `POST` | `/pedidos/` | `/checkout/{producto_id}/` | Registrar pedido y calcular total |
+| **Listar** | `GET` | `/pedidos/` | `/pedidos/` | Historial de pedidos |
+| **Obtener** | `GET` | `/pedidos/{id}` | `/pedidos/{id}/` | Detalle del pedido registrado |
+| **Editar** | `PUT` | `/pedidos/{id}` | `/pedidos/{id}/editar/` | Cambiar cliente o estado (`pendiente`, `completado`, `cancelado`) |
+| **Eliminar** | `DELETE` | `/pedidos/{id}` | `/pedidos/{id}/eliminar/` | Cancelar y eliminar un pedido |
+
 
 ---
 
