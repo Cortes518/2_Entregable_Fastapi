@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Historial de Pedidos - TechGear{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="fw-bold text-dark mb-1">
+            <i class="fa-solid fa-receipt text-primary me-2"></i>Historial de Pedidos
+        </h2>
+        <p class="text-muted mb-0">Consulta de pedidos registrados en MongoDB a través de la API de TechGear.</p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <span class="badge bg-primary p-2 fs-6">
+            Total Pedidos: <strong>{{ total_pedidos }}</strong>
+        </span>
+    </div>
+</div>
+
+{% if error_api %}
+<div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+    <h5 class="alert-heading fw-bold mb-2">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i>Error al consultar pedidos
+    </h5>
+    <p class="mb-0">{{ error_api }}</p>
+</div>
+{% endif %}
+
+<div class="row">
+    {% for pedido in pedidos %}
+    <div class="col-12 mb-3">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                    <div>
+                        <span class="badge bg-secondary me-2">ID: {{ pedido.id }}</span>
+                        <span class="fw-bold text-dark fs-5"><i class="fa-solid fa-user me-1 text-primary"></i>{{ pedido.cliente }}</span>
+                    </div>
+                    <div>
+                        <span class="badge bg-warning text-dark text-uppercase px-3 py-2">
+                            <i class="fa-solid fa-clock me-1"></i>{{ pedido.estado }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="row align-items-center mt-3 pt-3 border-top">
+                    <div class="col-md-7">
+                        <p class="mb-1 text-muted small">
+                            <strong>Productos Solicitados:</strong> {{ pedido.productos|length }} ítem(s)
+                        </p>
+                        <ul class="list-inline mb-0">
+                            {% for item in pedido.productos %}
+                            <li class="list-inline-item bg-light border rounded px-2 py-1 small">
+                                Cantidad: <strong>{{ item.cantidad }}</strong> | Precio: ${{ item.precio_unitario }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="col-md-5 text-md-end mt-3 mt-md-0">
+                        <span class="text-muted small d-block">Monto Total:</span>
+                        <h3 class="fw-bold text-success mb-2">${{ pedido.total|floatformat:2 }}</h3>
+                        <a href="{% url 'confirmacion_pedido' pedido.id %}" class="btn btn-outline-primary btn-sm rounded-pill">
+                            <i class="fa-solid fa-eye me-1"></i>Ver Detalle
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-light border-0 text-muted small">
+                <i class="fa-solid fa-calendar-day me-1"></i>Fecha de Registro: {{ pedido.fecha_creacion }}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        {% if not error_api %}
+        <div class="col-12 text-center py-5">
+            <div class="card shadow-sm border-0 p-5">
+                <i class="fa-solid fa-receipt fa-4x text-muted mb-3"></i>
+                <h4 class="fw-bold text-secondary">Aún no hay pedidos registrados</h4>
+                <p class="text-muted">Ingresa al catálogo y realiza tu primer pedido.</p>
+                <div class="mt-2">
+                    <a href="{% url 'ver_catalogo' %}" class="btn btn-primary rounded-pill px-4">Ir al Catálogo</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endblock %}

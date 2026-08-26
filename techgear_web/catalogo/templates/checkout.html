@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout - Completa tu Pedido - TechGear{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="mb-3">
+            <a href="{% url 'ver_catalogo' %}" class="text-decoration-none text-muted">
+                <i class="fa-solid fa-arrow-left me-1"></i> Volver al Catálogo
+            </a>
+        </div>
+
+        {% if error_msg %}
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <h5 class="alert-heading fw-bold mb-1">
+                <i class="fa-solid fa-circle-exclamation me-2"></i>Atención
+            </h5>
+            <p class="mb-0">{{ error_msg }}</p>
+        </div>
+        {% endif %}
+
+        {% if producto %}
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden mb-4">
+            <div class="card-header bg-primary text-white p-4">
+                <h3 class="fw-bold mb-0">
+                    <i class="fa-solid fa-cart-shopping me-2"></i>Formulario de Checkout
+                </h3>
+                <p class="mb-0 opacity-75 small">Ingresa la información requerida para enviar tu pedido a la API de TechGear.</p>
+            </div>
+
+            <div class="card-body p-4">
+                <!-- Resumen del Producto Seleccionado -->
+                <div class="p-3 bg-light rounded-3 mb-4 border">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-primary px-3 py-2">
+                            <i class="fa-solid fa-tag me-1"></i>{{ producto.categoria }}
+                        </span>
+                        <span class="text-muted small">
+                            ID: <code>{{ producto.id }}</code>
+                        </span>
+                    </div>
+                    <h4 class="fw-bold text-dark mb-1">{{ producto.nombre }}</h4>
+                    <p class="text-muted small mb-2">{{ producto.descripcion|default:"Sin descripción." }}</p>
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                        <span class="text-muted small">Precio Unitario:</span>
+                        <span class="fs-5 fw-bold text-success">${{ producto.precio|floatformat:2 }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-1">
+                        <span class="text-muted small">Stock Disponible:</span>
+                        <span class="badge bg-secondary">{{ producto.stock }} unidades</span>
+                    </div>
+                </div>
+
+                <!-- Formulario de Checkout (Envío POST) -->
+                <form method="POST" action="{% url 'checkout' producto.id %}" class="needs-validation">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="cliente" class="form-label fw-bold text-dark">
+                            <i class="fa-solid fa-user me-1 text-primary"></i>Nombre Completo del Cliente *
+                        </label>
+                        <input type="text" 
+                               class="form-control form-control-lg" 
+                               id="cliente" 
+                               name="cliente" 
+                               placeholder="Ej: Juan Pérez" 
+                               required>
+                        <div class="form-text">Nombre con el que se registrará el pedido en MongoDB.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="cantidad" class="form-label fw-bold text-dark">
+                            <i class="fa-solid fa-boxes-stacked me-1 text-primary"></i>Cantidad a Pedir *
+                        </label>
+                        <input type="number" 
+                               class="form-control form-control-lg" 
+                               id="cantidad" 
+                               name="cantidad" 
+                               value="1" 
+                               min="1" 
+                               max="{{ producto.stock }}" 
+                               required>
+                        <div class="form-text">Mínimo 1 unidad, máximo {{ producto.stock }} unidades.</div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg fw-bold shadow-sm">
+                            <i class="fa-solid fa-paper-plane me-2"></i>Confirmar y Enviar Pedido
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fa-solid fa-triangle-exclamation fa-4x text-warning mb-3"></i>
+            <h4>No fue posible cargar el producto seleccionado</h4>
+            <a href="{% url 'ver_catalogo' %}" class="btn btn-primary mt-3">Volver al Catálogo</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
