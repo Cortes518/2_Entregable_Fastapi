@@ -24,10 +24,13 @@ MongoDB/
 │   ├── catalogo/              # App de Django encargada de consumir la API y renderizar vistas
 │   │   ├── templates/         # Plantillas HTML con Bootstrap 5
 │   │   │   ├── base.html      # Layout base y navegación
-│   │   │   └── catalogo.html  # Vista del catálogo de productos
+│   │   │   ├── catalogo.html  # Vista del catálogo de productos
+│   │   │   ├── checkout.html  # Formulario de Checkout y captura de datos (Clase 5)
+│   │   │   ├── confirmacion.html # Pantalla de confirmación de pedido
+│   │   │   └── pedidos.html   # Historial de pedidos registrados
 │   │   ├── apps.py
-│   │   ├── urls.py            # Rutas internas de la app
-│   │   └── views.py           # Vistas que consumen los endpoints de techgear_api
+│   │   ├── urls.py            # Rutas internas de la app (/checkout/, /pedidos/, etc.)
+│   │   └── views.py           # Vistas (ver_catalogo, checkout, confirmacion_pedido, listar_pedidos)
 │   ├── config/                # Configuración global del proyecto Django (settings, urls, wsgi)
 │   │   ├── settings.py
 │   │   ├── urls.py
@@ -191,18 +194,16 @@ python manage.py runserver 8080
 
 ---
 
-## 🧪 Flujo de Prueba Rápida
+## 🧪 Flujo de Prueba Rápida (Clase 5 - Flujo de Pedidos)
 
-1. Inicia `techgear_api` en el puerto `8000`.
-2. Inicia `techgear_web` en el puerto `8080`.
-3. Ingresa a `http://127.0.0.1:8000/docs` y crea un producto usando el endpoint `POST /productos/`:
-   ```json
-   {
-     "nombre": "Teclado Mecánico RGB",
-     "descripcion": "Teclado mecánico con switches red y retroiluminación RGB.",
-     "precio": 85.50,
-     "stock": 15,
-     "categoria": "Periféricos"
-   }
-   ```
-4. Abre `http://127.0.0.1:8080/` en tu navegador y verás cómo el producto aparece automáticamente en la interfaz del catálogo.
+1. Inicia `techgear_api` en el puerto `8000` (`uvicorn main:app --reload --port 8000`).
+2. Inicia `techgear_web` en el puerto `8080` (`python manage.py runserver 8080`).
+3. Ingresa a `http://127.0.0.1:8000/docs` y crea un producto usando el endpoint `POST /productos/` (o si ya tienes productos en MongoDB).
+4. Abre `http://127.0.0.1:8080/` en tu navegador.
+5. Haz clic en el botón **"Pedir"** en uno de los productos de la grilla.
+6. Serás redirigido a la vista de **Checkout** (`/checkout/<id>/`).
+7. Ingresa el nombre del cliente (ej: `Juan Pérez`) y la cantidad de unidades deseadas.
+8. Haz clic en **"Confirmar y Enviar Pedido"**.
+9. Django procesará la solicitud enviando un `POST` a `http://127.0.0.1:8000/pedidos/` en FastAPI.
+10. Verás la pantalla de **Confirmación de Pedido** con el ID generado en MongoDB y el cálculo automático del total.
+11. Puedes consultar el historial completo de compras en la opción **"Pedidos"** del menú (`http://127.0.0.1:8080/pedidos/`).
