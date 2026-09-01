@@ -4,6 +4,16 @@ Plataforma de comercio electrónico con arquitectura desacoplada basada en micro
 
 ---
 
+## 🌐 Enlaces de Despliegue en Producción
+
+| Componente | Servicio | URL de Producción |
+| :--- | :--- | :--- |
+| **Frontend Web (Django)** | **Vercel** | [https://2-entregable-fastapi-jqs4dyzzv-equipo-dinamita2.vercel.app](https://2-entregable-fastapi-jqs4dyzzv-equipo-dinamita2.vercel.app) |
+| **Backend API (FastAPI)** | **Render** | [https://two-entregable-fastapi.onrender.com](https://two-entregable-fastapi.onrender.com) |
+| **Documentación Swagger UI** | **Render** | [https://two-entregable-fastapi.onrender.com/docs](https://two-entregable-fastapi.onrender.com/docs) |
+
+---
+
 ## 📁 Arquitectura de Carpetas
 
 El proyecto está claramente dividido en dos directorios principales e independientes:
@@ -208,3 +218,25 @@ python manage.py runserver 8080
 9. Django procesará la solicitud enviando un `POST` a `http://127.0.0.1:8000/pedidos/` en FastAPI.
 10. Verás la pantalla de **Confirmación de Pedido** con el ID generado en MongoDB y el cálculo automático del total.
 11. Puedes consultar el historial completo de compras en la opción **"Pedidos"** del menú (`http://127.0.0.1:8080/pedidos/`).
+
+---
+
+## ☁️ Configuración de Despliegue en la Nube
+
+### 🚀 Backend en Render (`techgear_api`)
+* **Root Directory:** `techgear_api`
+* **Build Command:** `pip install -r requirements.txt`
+* **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
+* **Variables de Entorno:**
+  * `MONGODB_URL`: URI de conexión a MongoDB Atlas.
+  * `MONGODB_DB_NAME`: `ambiente502`
+* **URL:** [https://two-entregable-fastapi.onrender.com](https://two-entregable-fastapi.onrender.com)
+
+### 🌐 Frontend en Vercel (`techgear_web`)
+* **Root Directory:** `techgear_web`
+* **Framework Preset:** `Other`
+* **Variables de Entorno:**
+  * `FASTAPI_BASE_URL`: `https://two-entregable-fastapi.onrender.com`
+  * `DEBUG`: `False`
+* **URL:** [https://2-entregable-fastapi-jqs4dyzzv-equipo-dinamita2.vercel.app](https://2-entregable-fastapi-jqs4dyzzv-equipo-dinamita2.vercel.app)
+
