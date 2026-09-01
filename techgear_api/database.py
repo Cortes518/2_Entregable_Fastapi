@@ -22,6 +22,7 @@ pedidos_collection = database.pedidos
 async def test_connection():
     try:
         await client.admin.command("ping")
-        print("✅ Conexión exitosa a MongoDB")
+        print("[OK] Conexion exitosa a MongoDB")
     except Exception as e:
-        print(f"❌ Error al conectar a MongoDB: {e}")
+        print(f"[ERROR] Error al conectar a MongoDB: {e}")
+
